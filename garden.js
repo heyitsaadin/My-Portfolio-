@@ -150,8 +150,14 @@
   font.href = 'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap';
   font.onload = font.onerror = () => {
     document.fonts.load('700 100px "Playfair Display"').finally(() => {
-      layout(); run();
-      new IntersectionObserver(e => { visible = e[0].isIntersecting; if (visible) run(); }, { threshold: 0.3 }).observe(cv);
+      layout();
+      let seen = false;
+      new IntersectionObserver(e => {
+        visible = e[0].isIntersecting;
+        if (!visible) return;
+        if (!seen) { seen = true; start = null; }
+        run();
+      }, { threshold: 0.3 }).observe(cv);
       new ResizeObserver(() => { if (cv.clientWidth !== W) { layout(); run(); } }).observe(cv);
     });
   };

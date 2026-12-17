@@ -4,7 +4,7 @@
   if (!cv) return;
   const g = cv.getContext('2d');
   const NAME = 'Aadin Kc';
-  const C = { flower: '#FF1400', stem: '#3257FF', line: '#FFB4A8', text: '#FFFFFF' };
+  const C = { flower: '#7c5cbf', stem: '#4a76ee', line: '#e8e0f8', text: '#1a1c20' };
   const F = '"Playfair Display", Georgia, serif';
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let W = 0, H = 0, size = 0, base = 0, letters = [], start = null, visible = false, raf = 0;
